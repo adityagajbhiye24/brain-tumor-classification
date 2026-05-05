@@ -1,0 +1,8 @@
+tensorflow
+numpy
+Pillow
+opencv-python
+keras
+Flask
+Werkzeug
+scikit-learn

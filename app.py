@@ -29,8 +29,20 @@ def getResult(img):
     image = image.resize((64, 64))
     image=np.array(image)
     input_img = np.expand_dims(image, axis=0)
+    
+    # Normalize the image just like in mainTrain.py
+    from keras.utils import normalize
+    input_img = normalize(input_img, axis=1)
+    
     result=model.predict(input_img)
-    return result
+    
+    # Extract the class integer from the probability array
+    if result.shape[1] == 1:
+        # Binary classification
+        return 1 if result[0][0] > 0.5 else 0
+    else:
+        # Categorical classification
+        return int(np.argmax(result, axis=1)[0])
 
 
 @app.route('/', methods=['GET'])
